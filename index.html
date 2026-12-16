@@ -134,7 +134,7 @@ document.querySelector("#gift-form").addEventListener("submit",e=>{
   const date=document.querySelector("#date").value;
   const timing=document.querySelector("#timing").value;
   const note=document.querySelector("#note").value.trim();
-  const msg=`¡Ya elegí mi regalo! ♥\n\nExperiencia: ${selected}\nCuándo: ${timing}${date?`\nFecha que me gustaría: ${date}`:""}${note?`\nMensaje: ${note}`:""}\n\nAhora espero que organices nuestra aventura.`;
+  const msg=`¡Ya elegí mi regalo! ♥\n\nExperiencia: ${selected}\nCuándo: ${timing}${date?`\nFecha que me gustaría: ${date}`:""}${note?`\nMensaje: ${note}`:""}\n\nAhora espero que organices nuestra aventura. Sos el mejor novio del mundo, hermoso, bueno e inteligente, facha, crack, máquina..`;
   document.querySelector("#form-content").style.display="none";
   document.querySelector("#confirmation").style.display="block";
   window.location.href="https://wa.me/?text="+encodeURIComponent(msg);
