@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3ee">
+<title>Un regalo para vos · Lucas</title>
+<style>
+:root{--paper:#f7f3ee;--ink:#3e3935;--muted:#82776e;--rose:#c99b98;--olive:#737b63;--line:#e6ddd4;--white:#fffdfa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea{font:inherit}
+.hero{min-height:100svh;display:grid;place-items:center;padding:34px 22px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(247,243,238,.88),rgba(247,243,238,.65)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero:before,.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(115,123,99,.25);border-radius:50%}
+.hero:before{top:-125px;left:-100px}.hero:after{bottom:-130px;right:-95px}
+.hero-inner{max-width:620px;text-align:center;position:relative;z-index:1}
+.eyebrow{font:10px/1.6 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--olive)}
+h1{font-size:clamp(42px,10vw,76px);font-weight:400;line-height:1.03;letter-spacing:-.045em;margin:25px 0 18px}
+h1 em{color:#a97978;font-weight:400}
+.intro{font-size:17px;line-height:1.8;color:#625a54;max-width:440px;margin:0 auto}
+.rule{width:46px;height:1px;background:var(--rose);margin:28px auto}
+.cta{display:inline-block;border:1px solid var(--olive);color:var(--olive);background:transparent;padding:14px 25px;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-top:30px;cursor:pointer;transition:.2s}
+.cta:hover{background:var(--olive);color:white}
+main{max-width:960px;margin:auto;padding:76px 20px 55px}
+.section-head{text-align:center;margin-bottom:38px}
+h2{font-size:clamp(32px,6vw,47px);font-weight:400;letter-spacing:-.035em;margin:12px 0}
+.section-head p{font:13px/1.8 Arial,sans-serif;color:var(--muted);max-width:490px;margin:12px auto}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);cursor:pointer;transition:transform .25s,border-color .25s;position:relative}
+.card:hover{transform:translateY(-4px)}
+.card.selected{border:2px solid var(--olive);box-shadow:0 12px 30px rgba(65,55,45,.08)}
+.card img{display:block;width:100%;height:245px;object-fit:cover;filter:saturate(.78)}
+.card-body{padding:22px 20px 24px}
+.number{font:10px Arial,sans-serif;letter-spacing:.2em;color:var(--rose)}
+.card h3{font-size:25px;font-weight:400;margin:10px 0}
+.card p{font:13px/1.75 Arial,sans-serif;color:var(--muted);min-height:70px;margin:0}
+.choose{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:15px;border-top:1px solid var(--line);font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.dot{width:18px;height:18px;border:1px solid #b9b0a7;border-radius:50%;display:grid;place-items:center}
+.selected .dot{background:var(--olive);border-color:var(--olive);color:white}
+.form-wrap{max-width:620px;margin:70px auto 0;background:var(--white);border:1px solid var(--line);padding:clamp(24px,5vw,42px)}
+.form-wrap h2{text-align:center;font-size:34px}
+.form-wrap>p{text-align:center;font:13px/1.7 Arial,sans-serif;color:var(--muted)}
+label{display:block;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--olive);margin:24px 0 9px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fffdfa;padding:13px;color:var(--ink);outline:none;border-radius:0;font:14px Arial,sans-serif}
+textarea{min-height:85px;resize:vertical}
+.hint{font:11px/1.6 Arial,sans-serif;color:var(--muted);margin-top:8px}
+.submit{width:100%;margin-top:27px;background:var(--olive);color:white;border:1px solid var(--olive);padding:16px 18px;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.submit:hover{background:#5f6852}
+.confirm{display:none;text-align:center;padding:30px 10px}
+.confirm h2{font-size:38px;color:#a97978}
+.confirm p{font:14px/1.8 Arial,sans-serif;color:var(--muted)}
+footer{text-align:center;padding:35px 20px 55px;color:var(--muted);font-size:19px;font-style:italic}
+footer small{display:block;font:9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:12px;color:#a99e94}
+@media(max-width:760px){.cards{grid-template-columns:1fr;max-width:470px;margin:auto}.card{display:grid;grid-template-columns:38% 1fr}.card img{height:100%;min-height:245px}.card-body{padding:18px 15px}.card p{min-height:0}.card h3{font-size:22px}.choose{margin-top:14px}.hero{min-height:92svh}}
+@media(max-width:390px){.card{grid-template-columns:34% 1fr}.card img{min-height:260px}.card-body{padding:14px 12px}.card p{font-size:12px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Navidad · Un regalo para vos</div>
+    <h1>Quiero regalarte<br><em>momentos.</em></h1>
+    <div class="rule"></div>
+    <p class="intro">Sé que a veces la vida nos cambia los planes y nos invita a empezar de nuevo. Ojalá lo que viene te traiga motivos para sonreír, energía para tus sueños y muchas cosas lindas por descubrir. Mientras tanto, quiero regalarte una pausa, una alegría y un momento para disfrutar juntos. Elegí tu experiencia favorita y después coordinamos los detalles.</p>
+    <a class="cta" href="#elegir">Descubrir tu regalo</a>
+  </div>
+</section>
+<main id="elegir">
+  <div class="section-head">
+    <div class="eyebrow">Una elección · Muchos recuerdos</div>
+    <h2>¿Qué hacemos juntos?</h2>
+    <p>Tres ideas distintas, el mismo plan: compartir un momento lindo. Elegí tu favorita; después encontramos el día perfecto.</p>
+  </div>
+  <div class="cards">
+    <article class="card" data-choice="Flot.ar — bienestar para dos" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://flot.ar/wp-content/uploads/2025/11/float-3-300x269.jpg" alt="Cámara de flotación de Flot.ar en Bariloche" referrerpolicy="no-referrer">
+      <div class="card-body"><div class="number">01 / PAUSA</div><h3>Un momento para desconectar</h3><p>Flotación, masajes y un rato de calma para dejar el mundo afuera y dedicarnos tiempo.</p><div class="choose"><span>Elegir esta experiencia</span><span class="dot">✓</span></div></div>
+    </article>
+    <article class="card" data-choice="Entradas para dos al Parque Termal Botánico" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://www.parquetermalbotanico.cl/images/Pase-Basico.avif" alt="Piscina termal del Parque Termal Botánico rodeada de vegetación">
+      <div class="card-body"><div class="number">02 / ESCAPADA</div><h3>Un día entre termas y naturaleza</h3><p>Entradas al Parque Termal Botánico para los dos: aguas termales, bosque y un día distinto. El viaje a Chile, combustible y alojamiento van aparte… ¡No te me agrandes, que no es un all inclusive! 😄</p><div class="choose"><span>Elegir esta experiencia</span><span class="dot">✓</span></div></div>
+    </article>
+    <article class="card" data-choice="Solís Cocina — cena especial" tabindex="0" role="button" aria-pressed="false">
+      <img src="https://dondeviajo.com.ar/wp-content/uploads/2026/02/Restaurante-Solis-Peninsula-San-Pedro-Bariloche.jpg.webp" alt="Salón y barra de Solís Cocina en Bariloche" referrerpolicy="no-referrer" loading="eager" onerror="this.onerror=null;this.src='https://www.dondeviajo.com.ar/wp-content/uploads/2026/02/Restaurante-Solis-Peninsula-San-Pedro-Bariloche.jpg.webp';">
+      <div class="card-body"><div class="number">03 / UNA NOCHE</div><h3>Una cena para recordar</h3><p>Una mesa para dos en Solís Cocina, algo rico, una buena charla y una noche sin apuros.</p><div class="choose"><span>Elegir esta experiencia</span><span class="dot">✓</span></div></div>
+    </article>
+  </div>
+  <section class="form-wrap" id="respuesta">
+    <div id="form-content">
+      <div class="eyebrow" style="text-align:center">Tu regalo te espera</div>
+      <h2>Elegí tu momento</h2>
+      <p>Primero seleccioná una experiencia y contame cuándo te gustaría hacerla. No hace falta definir una fecha exacta.</p>
+      <form id="gift-form">
+        <label for="date">¿Tenés alguna fecha en mente?</label>
+        <input id="date" type="date">
+        <div class="hint">También podés dejarlo en blanco si preferís decidirlo más adelante.</div>
+        <label for="timing">¿Cuándo te gustaría?</label>
+        <select id="timing">
+          <option>Cuando encontremos un fin de semana libre</option>
+          <option>Durante enero</option>
+          <option>Durante febrero</option>
+          <option>Más adelante, sin apuro</option>
+        </select>
+        <label for="note">¿Querés dejarme algún mensajito?</label>
+        <textarea id="note" placeholder="Una fecha que te venga bien, alguna idea o simplemente lo que quieras..."></textarea>
+        <button class="submit" type="submit">Enviar mi elección ♥</button>
+        <div class="hint" style="text-align:center">Se abrirá WhatsApp con tu elección lista para enviármela.</div>
+      </form>
+    </div>
+    <div class="confirm" id="confirmation">
+      <div class="eyebrow">Elección recibida</div>
+      <h2>Entonces, tenemos un plan. ♥</h2>
+      <p>Ahora dejá todo en mis manos.<br>Quiero que tengamos algo lindo para esperar y disfrutar juntos.<br><br>Con amor, Lucas.</p>
+    </div>
+  </section>
+</main>
+<footer>Que lo lindo que viene nos encuentre juntos.<small>Con amor, Lucas · Navidad</small></footer>
+<script>
+let selected = "";
+const cards = [...document.querySelectorAll(".card")];
+function choose(card){
+  selected = card.dataset.choice;
+  cards.forEach(c=>{const active=c===card;c.classList.toggle("selected",active);c.setAttribute("aria-pressed",String(active));});
+  document.querySelector("#respuesta").scrollIntoView({behavior:"smooth",block:"center"});
+}
+cards.forEach(c=>{
+  c.addEventListener("click",()=>choose(c));
+  c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(c);}});
+});
+document.querySelector("#gift-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!selected){alert("Primero elegí una de las tres experiencias ♥");document.querySelector("#elegir").scrollIntoView({behavior:"smooth"});return;}
+  const date=document.querySelector("#date").value;
+  const timing=document.querySelector("#timing").value;
+  const note=document.querySelector("#note").value.trim();
+  const msg=`¡Ya elegí mi regalo! ♥\n\nExperiencia: ${selected}\nCuándo: ${timing}${date?`\nFecha que me gustaría: ${date}`:""}${note?`\nMensaje: ${note}`:""}\n\nAhora espero que organices nuestra aventura.`;
+  document.querySelector("#form-content").style.display="none";
+  document.querySelector("#confirmation").style.display="block";
+  window.location.href="https://wa.me/?text="+encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
