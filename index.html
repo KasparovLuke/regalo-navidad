@@ -148,7 +148,7 @@ document.querySelector("#gift-form").addEventListener("submit",e=>{
   const note=document.querySelector("#note").value.trim();
   const msg=`¡Ya elegí mi regalo! ♥\n\nExperiencia: ${selected}\nCuándo: ${timing}${date?`\nFecha que me gustaría: ${date}`:""}${note?`\nMensaje: ${note}`:""}\n\nAhora espero que organices nuestra aventura. Sos el mejor novio del mundo, hermoso, bueno e inteligente, facha, crack, máquina..`;
   // Guardamos el destino de WhatsApp para abrirlo cuando termine el video.
-  const whatsappUrl="https://wa.me/5491140815843?text="+encodeURIComponent(msg);
+  const whatsappUrl="whatsapp://send?phone=5491140815843&text="+encodeURIComponent(msg);
 
   // Mostramos el video a pantalla completa antes de continuar a WhatsApp.
   document.querySelector("#form-content").style.display="none";
